@@ -264,3 +264,5 @@ For support and questions:
 
 **Internship Connect Rwanda** - Bridging the gap between education and employment in Rwanda 🇷🇼
 
+#   I n t e r n s h i p C o n n e c t  
+ 
