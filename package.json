@@ -1,0 +1,34 @@
+{
+  "name": "internship-connect-rwanda",
+  "version": "1.0.0",
+  "description": "A comprehensive nationwide internship platform for Rwanda",
+  "main": "generate-presentation.js",
+  "scripts": {
+    "generate:presentation": "node generate-presentation.js",
+    "generate:timeline": "node generate-timeline-docx.js",
+    "generate:usecase": "node generate-usecase-diagram.js",
+    "generate:all": "npm run generate:presentation && npm run generate:timeline && npm run generate:usecase",
+    "start": "echo 'This is a documentation and presentation generator. Use specific npm scripts to generate documents.'"
+  },
+  "keywords": [
+    "internship",
+    "rwanda",
+    "presentation",
+    "powerpoint",
+    "docx"
+  ],
+  "author": "Internship Connect Rwanda Team",
+  "license": "MIT",
+  "dependencies": {
+    "docx": "^8.5.0",
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.12.0",
+    "puppeteer": "^23.11.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

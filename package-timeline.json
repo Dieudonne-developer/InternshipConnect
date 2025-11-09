@@ -1,0 +1,27 @@
+{
+  "name": "timeline-docx-generator",
+  "version": "1.0.0",
+  "description": "Generate .docx document from project timeline table",
+  "main": "generate-timeline-docx.js",
+  "scripts": {
+    "start": "node generate-timeline-docx.js",
+    "generate": "node generate-timeline-docx.js"
+  },
+  "dependencies": {
+    "docx": "^8.5.0"
+  },
+  "keywords": [
+    "docx",
+    "timeline",
+    "project",
+    "document",
+    "generator"
+  ],
+  "author": "Internship Connect Rwanda",
+  "license": "MIT"
+}
+
+
+
+
+

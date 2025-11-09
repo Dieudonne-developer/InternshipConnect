@@ -1,0 +1,80 @@
+graph TB
+    %% Actors
+    Student[👨‍🎓 Student]
+    Company[🏢 Company]
+    School[🏫 School/University]
+    Admin[👨‍💼 Administrator]
+    
+    %% System
+    System[Internship Connect Rwanda Platform]
+    
+    %% Student Use Cases
+    Student -->|Browse Internships| System
+    Student -->|Search & Filter| System
+    Student -->|AI Recommendations| System
+    Student -->|Apply to Internships| System
+    Student -->|Track Applications| System
+    Student -->|Manage Profile| System
+    Student -->|Upload Documents| System
+    Student -->|Send Messages| System
+    Student -->|View Notifications| System
+    Student -->|Save Favorites| System
+    
+    %% Company Use Cases
+    Company -->|Post Internships| System
+    Company -->|Manage Applications| System
+    Company -->|Review Candidates| System
+    Company -->|Shortlist Candidates| System
+    Company -->|Hire Candidates| System
+    Company -->|Send Messages| System
+    Company -->|View Analytics| System
+    Company -->|Manage Team| System
+    Company -->|Update Profile| System
+    
+    %% School Use Cases
+    School -->|Verify Students| System
+    School -->|Register Students| System
+    School -->|Track Applications| System
+    School -->|View Reports| System
+    School -->|Generate Analytics| System
+    School -->|Endorse Applications| System
+    School -->|Send Messages| System
+    School -->|Update Institution Info| System
+    
+    %% Admin Use Cases
+    Admin -->|Approve Users| System
+    Admin -->|Manage All Users| System
+    Admin -->|Approve Internships| System
+    Admin -->|Content Moderation| System
+    Admin -->|System Configuration| System
+    Admin -->|View Analytics| System
+    Admin -->|Generate Reports| System
+    Admin -->|Manage Support Tickets| System
+    Admin -->|Fraud Detection| System
+    Admin -->|Platform Monitoring| System
+    
+    %% Authentication Use Cases Shared
+    Student -.->|Login/Register| Auth[Authentication System]
+    Company -.->|Login/Register| Auth
+    School -.->|Login/Register| Auth
+    Admin -.->|Login/Register| Auth
+    Auth -.->|JWT Tokens| System
+    
+    %% Core System Components
+    System -->|Interacts with| Database[(MongoDB)]
+    System -->|Real-time Updates| WebSocket[Socket.IO]
+    System -->|AI Matching| AIEngine[AI Engine]
+    
+    %% Styling
+    classDef actorClass fill:#2563EB,stroke:#1E40AF,stroke-width:3px,color:#fff
+    classDef systemClass fill:#10B981,stroke:#059669,stroke-width:3px,color:#fff
+    classDef usecaseClass fill:#F59E0B,stroke:#D97706,stroke-width:2px,color:#fff
+    classDef componentClass fill:#8B5CF6,stroke:#7C3AED,stroke-width:2px,color:#fff
+    
+    class Student,Company,School,Admin actorClass
+    class System systemClass
+    class Auth usecaseClass
+    class Database,WebSocket,AIEngine componentClass
+
+
+

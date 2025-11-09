@@ -1,0 +1,969 @@
+{
+  "info": {
+    "name": "Internship Connect Rwanda API",
+    "description": "Complete API collection for the Internship Connect platform - a nationwide internship platform for Rwanda inspired by MIFOTRA e-Recruitment workflows.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@internshipconnect.rw\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"admin123\",\n  \"newPassword\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/change-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "change-password"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newstudent@ur.ac.rw\",\n  \"password\": \"student123\",\n  \"firstName\": \"Marie\",\n  \"lastName\": \"Uwimana\",\n  \"phoneNumber\": \"+250788567890\",\n  \"nationalId\": \"1199980123456790\",\n  \"dateOfBirth\": \"1999-05-20\",\n  \"gender\": \"Female\",\n  \"academic\": {\n    \"institutionName\": \"University of Rwanda\",\n    \"programOfStudy\": \"Computer Science\",\n    \"level\": \"Bachelor\",\n    \"yearOfStudy\": 2,\n    \"gpa\": 3.5,\n    \"expectedGraduation\": \"2025-06-30\"\n  },\n  \"address\": {\n    \"province\": \"Kigali City\",\n    \"district\": \"Gasabo\",\n    \"sector\": \"Remera\",\n    \"physicalAddress\": \"KG 123 St, Kigali\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["students", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["students", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skills\": [\n    {\"name\": \"JavaScript\", \"level\": \"Advanced\"},\n    {\"name\": \"React\", \"level\": \"Intermediate\"},\n    {\"name\": \"Python\", \"level\": \"Beginner\"}\n  ],\n  \"languages\": [\n    {\"name\": \"English\", \"proficiency\": \"Fluent\"},\n    {\"name\": \"Kinyarwanda\", \"proficiency\": \"Native\"}\n  ],\n  \"preferences\": {\n    \"internshipType\": [\"Full-time\", \"Remote\"],\n    \"preferredLocations\": [\"Kigali City\"],\n    \"willingToRelocate\": false,\n    \"expectedStipend\": {\"min\": 50000, \"max\": 100000, \"currency\": \"RWF\"}\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["students", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Students (Admin/School)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["students"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "Register Company",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hr@newcompany.rw\",\n  \"password\": \"company123\",\n  \"firstName\": \"HR\",\n  \"lastName\": \"Manager\",\n  \"phoneNumber\": \"+250788678901\",\n  \"companyName\": \"New Tech Company\",\n  \"companyRegistrationNumber\": \"NTC-2024-001\",\n  \"industrySector\": \"Technology\",\n  \"description\": \"Innovative technology company in Rwanda\",\n  \"website\": \"https://www.newtech.rw\",\n  \"contact\": {\n    \"primaryContactName\": \"HR Manager\",\n    \"email\": \"hr@newcompany.rw\",\n    \"phoneNumber\": \"+250788678901\"\n  },\n  \"address\": {\n    \"province\": \"Kigali City\",\n    \"district\": \"Nyarugenge\",\n    \"sector\": \"Nyarugenge\",\n    \"physicalAddress\": \"KN 45 Ave, Kigali\"\n  },\n  \"companySize\": \"11-50\",\n  \"foundedYear\": 2022\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/companies/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["companies", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Company Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/companies/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["companies", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Company Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated company description\",\n  \"website\": \"https://www.updated-website.rw\",\n  \"companySize\": \"51-200\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/companies/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["companies", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Companies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/companies?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["companies"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Schools",
+      "item": [
+        {
+          "name": "Register School",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@newschool.ac.rw\",\n  \"password\": \"school123\",\n  \"firstName\": \"School\",\n  \"lastName\": \"Administrator\",\n  \"phoneNumber\": \"+250788789012\",\n  \"officialName\": \"New Technical Institute\",\n  \"registrationNumber\": \"NTI-2024-001\",\n  \"institutionType\": \"Technical Institute\",\n  \"accreditationStatus\": \"Accredited\",\n  \"description\": \"Leading technical education institute\",\n  \"website\": \"https://www.newtech.ac.rw\",\n  \"contact\": {\n    \"primaryContactName\": \"School Administrator\",\n    \"email\": \"admin@newschool.ac.rw\",\n    \"phoneNumber\": \"+250788789012\"\n  },\n  \"address\": {\n    \"province\": \"Kigali City\",\n    \"district\": \"Kicukiro\",\n    \"sector\": \"Niboye\",\n    \"physicalAddress\": \"KK 67 St, Kigali\"\n  },\n  \"departments\": [\n    {\n      \"name\": \"Information Technology\",\n      \"code\": \"IT\",\n      \"programs\": [\n        {\"name\": \"Diploma in IT\", \"level\": \"Diploma\", \"duration\": 3}\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/schools/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["schools", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get School Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schools/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["schools", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get School Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schools/students?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["schools", "students"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"verified\": true,\n  \"comments\": \"Student verification completed successfully\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/schools/students/:studentId/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["schools", "students", ":studentId", "verify"],
+              "variable": [
+                {
+                  "key": "studentId",
+                  "value": "student_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Internships",
+      "item": [
+        {
+          "name": "Create Internship",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Frontend Developer Intern\",\n  \"description\": \"Join our team to work on exciting web applications using React and modern technologies.\",\n  \"requirements\": {\n    \"education\": {\n      \"level\": \"Bachelor\",\n      \"fieldOfStudy\": [\"Computer Science\", \"Software Engineering\"],\n      \"minimumGPA\": 3.0\n    },\n    \"skills\": [\n      {\"name\": \"React\", \"level\": \"Intermediate\", \"required\": true},\n      {\"name\": \"JavaScript\", \"level\": \"Advanced\", \"required\": true},\n      {\"name\": \"CSS\", \"level\": \"Intermediate\", \"required\": false}\n    ],\n    \"languages\": [\n      {\"name\": \"English\", \"proficiency\": \"Fluent\"}\n    ],\n    \"experience\": {\n      \"required\": false,\n      \"minimumYears\": 0\n    }\n  },\n  \"location\": {\n    \"type\": \"On-site\",\n    \"province\": \"Kigali City\",\n    \"district\": \"Gasabo\",\n    \"specificLocation\": \"Kacyiru Tech Hub\"\n  },\n  \"duration\": {\n    \"months\": 3,\n    \"startDate\": \"2024-06-01\",\n    \"endDate\": \"2024-08-31\",\n    \"flexible\": true\n  },\n  \"compensation\": {\n    \"type\": \"Stipend\",\n    \"amount\": 80000,\n    \"currency\": \"RWF\",\n    \"frequency\": \"Monthly\",\n    \"benefits\": [\"Lunch allowance\", \"Transport allowance\"]\n  },\n  \"applicationProcess\": {\n    \"deadline\": \"2024-05-15\",\n    \"requiredDocuments\": [\"CV\", \"Cover Letter\", \"Portfolio\"],\n    \"instructions\": \"Please include links to your previous projects.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/internships",
+              "host": ["{{baseUrl}}"],
+              "path": ["internships"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Internships",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internships?page=1&limit=10&status=Active",
+              "host": ["{{baseUrl}}"],
+              "path": ["internships"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "Active"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Internship by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internships/:internshipId",
+              "host": ["{{baseUrl}}"],
+              "path": ["internships", ":internshipId"],
+              "variable": [
+                {
+                  "key": "internshipId",
+                  "value": "internship_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Internship",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Frontend Developer Intern\",\n  \"description\": \"Updated description for the internship position.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/internships/:internshipId",
+              "host": ["{{baseUrl}}"],
+              "path": ["internships", ":internshipId"],
+              "variable": [
+                {
+                  "key": "internshipId",
+                  "value": "internship_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Internship",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internships/:internshipId",
+              "host": ["{{baseUrl}}"],
+              "path": ["internships", ":internshipId"],
+              "variable": [
+                {
+                  "key": "internshipId",
+                  "value": "internship_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Apply for Internship",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"internshipId\": \"internship_id_here\",\n  \"coverLetter\": \"I am very interested in this internship opportunity because...\",\n  \"additionalInfo\": \"I have experience with React and JavaScript from personal projects.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/applications",
+              "host": ["{{baseUrl}}"],
+              "path": ["applications"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student Applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applications/student?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["applications", "student"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Company Applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applications/company?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["applications", "company"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Shortlisted\",\n  \"feedback\": \"Great application! We would like to interview you.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/applications/:applicationId/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["applications", ":applicationId", "status"],
+              "variable": [
+                {
+                  "key": "applicationId",
+                  "value": "application_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AI Matching",
+      "item": [
+        {
+          "name": "Get Internship Recommendations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matching/recommendations?limit=10&minScore=60",
+              "host": ["{{baseUrl}}"],
+              "path": ["matching", "recommendations"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "minScore",
+                  "value": "60"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Ranked Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matching/internship/:internshipId/candidates?limit=20&minScore=70",
+              "host": ["{{baseUrl}}"],
+              "path": ["matching", "internship", ":internshipId", "candidates"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "minScore",
+                  "value": "70"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "internshipId",
+                  "value": "internship_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Calculate Match Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"student_id_here\",\n  \"internshipId\": \"internship_id_here\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/matching/calculate",
+              "host": ["{{baseUrl}}"],
+              "path": ["matching", "calculate"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "dashboard"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Verification Queue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/verification-queue?type=User&status=Pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "verification-queue"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "User"
+                },
+                {
+                  "key": "status",
+                  "value": "Pending"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve User Registration",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": true,\n  \"comments\": \"User registration approved after verification\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/users/:userId/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "users", ":userId", "approve"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "user_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Internship Posting",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approved\": true,\n  \"comments\": \"Internship posting approved\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/internships/:internshipId/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "internships", ":internshipId", "approve"],
+              "variable": [
+                {
+                  "key": "internshipId",
+                  "value": "internship_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Platform Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/reports?type=monthly&startDate=2024-01-01&endDate=2024-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "reports"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "monthly"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications?page=1&limit=20&read=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "read",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Notification as Read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/:notificationId/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", ":notificationId", "read"],
+              "variable": [
+                {
+                  "key": "notificationId",
+                  "value": "notification_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/mark-all-read",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "mark-all-read"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Get Conversations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/conversations?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "conversations"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Start Conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipientId\": \"recipient_user_id_here\",\n  \"subject\": \"Regarding internship application\",\n  \"message\": \"Hello, I would like to discuss the internship opportunity.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/messages/conversations",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "conversations"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/conversations/:conversationId/messages?page=1&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "conversations", ":conversationId", "messages"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "conversationId",
+                  "value": "conversation_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Thank you for your interest. Let's schedule an interview.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/messages/conversations/:conversationId/messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "conversations", ":conversationId", "messages"],
+              "variable": [
+                {
+                  "key": "conversationId",
+                  "value": "conversation_id_here"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+
